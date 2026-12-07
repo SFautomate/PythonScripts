@@ -1,4 +1,4 @@
-# SFautomate n10014334 # Conditional statements in Python Lab
+# SFautomate n100100 # Conditional statements in Python Lab
 print(" \t\t\t\t\t\t\t\t\t\t           Name: \t\t SFautomate")
 print(" \t\t\t\t\t\t\t\t\t\t           Student ID: \t n100100\n")
 
