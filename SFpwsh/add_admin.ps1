@@ -8,7 +8,7 @@ if (Get-LocalUser -Name $name -ErrorAction SilentlyContinue) {
     Write-Host "[=] User '$name' already exists - skipping creation." -ForegroundColor Yellow
 } else {
     $secPw = ConvertTo-SecureString 'gillian' -AsPlainText -Force
-    New-LocalUser -Name $name -Password $secPw -FullName $name -Comment 'admin' -ErrorAction Stop | Out-Null
+    New-LocalUser -Name $name -Password $secPw -FullName $name -Description 'admin' -ErrorAction Stop | Out-Null
     Write-Host "[+] User '$name' created." -ForegroundColor Green
 }
 
@@ -17,7 +17,7 @@ Set-LocalUser -Name $name -PasswordNeverExpires $true
 Write-Host "[+] 'Password never expires' set for '$name'." -ForegroundColor Green
 
 # --- Add to the Administrators group, language-independent via SID ---
-# S-1-5-32-544 = built-in Administrators group on EVERY Windows language,
+# S-1-5-32-544 = built-in Administrators group on EVERY Windows language
 $sid   = [Security.Principal.SecurityIdentifier]'S-1-5-32-544'
 # Get the group object for logging purposes
 $group = Get-LocalGroup -SID $sid
